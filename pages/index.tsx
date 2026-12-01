@@ -39,7 +39,16 @@ export default function Home({ claudePrompts, toReadCount, goodreadsUrl, spotify
   }
 
   updates.push(
-    <SpecialLink key="spotify" variant="rose" href="https://open.spotify.com/">
+    <SpecialLink
+      key="spotify"
+      variant="rose"
+      href={
+        spotify.isEstimate
+          ? // Explains the 50-play limit behind the estimate
+            'https://developer.spotify.com/documentation/web-api/reference/get-recently-played'
+          : 'https://open.spotify.com/'
+      }
+    >
       {spotify.isEstimate
         ? `listened to about ${spotify.minutes.toLocaleString('en-US')} minutes of music on Spotify this month`
         : `listened to ${spotify.minutes.toLocaleString('en-US')} minutes of music on Spotify`}
