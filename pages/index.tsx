@@ -25,8 +25,8 @@ export default function Home({ claudePrompts, toReadCount, goodreadsUrl, spotify
   const updates: React.ReactNode[] = [
     <SpecialLink key="claude" variant="purple" href="https://claude.ai">
       {claudePrompts !== null
-        ? `asked Claude ${claudePrompts} totally reasonable questions this month`
-        : 'asked Claude a lot of totally reasonable questions'}
+        ? `asked Claude ${claudePrompts} totally normal questions this month`
+        : 'asked Claude a lot of totally normal questions'}
     </SpecialLink>,
   ];
 
