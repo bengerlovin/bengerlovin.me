@@ -1,6 +1,7 @@
 export type ClaudeStats = {
-  promptCount: number;
-  source: 'anthropic-admin' | 'stats-url' | 'fallback';
+  /** null when no real source is configured; the page then shows copy without a number. */
+  promptCount: number | null;
+  source: 'anthropic-admin' | 'stats-url' | 'none';
 };
 
 /**
@@ -72,5 +73,5 @@ export default async function getClaudeStats(): Promise<ClaudeStats> {
     }
   }
 
-  return { promptCount: 42, source: 'fallback' };
+  return { promptCount: null, source: 'none' };
 }

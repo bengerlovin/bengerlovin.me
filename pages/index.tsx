@@ -1,7 +1,8 @@
+import React from 'react';
 import PageContainer from '@/layouts/PageContainer';
 import PageSection from '@/layouts/PageSection';
 import SpecialLink from '@/components/SpecialLink';
-import getSpotifyPlayHistory from '@/lib/spotify';
+import getSpotifyPlayHistory, { SpotifyStats } from '@/lib/spotify';
 import getGoodreadsStats from '@/lib/goodreads';
 import getClaudeStats from '@/lib/claude';
 import Head from 'next/head';
@@ -13,20 +14,44 @@ import ProjectHeading from '@/components/ProjectHeading';
 import profilePic from '../public/images/profile-pic-full-rounded.png';
 
 type HomeProps = {
-  claudePrompts: number;
-  booksLastYear: number;
+  claudePrompts: number | null;
+  toReadCount: number | null;
   goodreadsUrl: string;
-  playbackTime: number;
-  catPetCount: number;
+  spotify: SpotifyStats;
 };
 
-export default function Home({
-  claudePrompts,
-  booksLastYear,
-  goodreadsUrl,
-  playbackTime,
-  catPetCount,
-}: HomeProps) {
+export default function Home({ claudePrompts, toReadCount, goodreadsUrl, spotify }: HomeProps) {
+  // Each stat only renders when its data actually loaded; the sentence re-joins itself.
+  const updates: React.ReactNode[] = [
+    <SpecialLink key="claude" variant="purple" href="https://claude.ai">
+      {claudePrompts !== null
+        ? `asked Claude ${claudePrompts} totally reasonable questions this month`
+        : 'asked Claude a lot of totally reasonable questions'}
+    </SpecialLink>,
+  ];
+
+  if (toReadCount !== null) {
+    updates.push(
+      <SpecialLink key="goodreads" variant="yellow" href={goodreadsUrl}>
+        piled up {toReadCount} {toReadCount === 1 ? 'book' : 'books'} on my Goodreads to-read list
+      </SpecialLink>
+    );
+  }
+
+  updates.push(
+    <SpecialLink key="spotify" variant="rose" href="https://open.spotify.com/">
+      {spotify.isEstimate
+        ? `listened to about ${spotify.minutes.toLocaleString('en-US')} minutes of music on Spotify this month`
+        : `listened to ${spotify.minutes.toLocaleString('en-US')} minutes of music on Spotify`}
+    </SpecialLink>
+  );
+
+  updates.push(
+    <SpecialLink key="kitty" variant="green" href="/kitty">
+      given my cat an unreasonable number of treats
+    </SpecialLink>
+  );
+
   return (
     <div>
       <Head>
@@ -69,21 +94,12 @@ export default function Home({
           <div className="mt-4 text-xl text-gray-700 md:mt-3">
             <p>
               Lately, I've{' '}
-              <SpecialLink variant="purple" href="https://claude.ai">
-                asked {claudePrompts} totally reasonable questions to Claude this month
-              </SpecialLink>
-              ,{' '}
-              <SpecialLink variant="yellow" href={goodreadsUrl}>
-                read {booksLastYear} {booksLastYear === 1 ? 'book' : 'books'} on Goodreads
-              </SpecialLink>{' '}
-              this past year, listened to{' '}
-              <SpecialLink variant="rose" href="https://open.spotify.com/">
-                {playbackTime} minutes of music on Spotify
-              </SpecialLink>
-              , and{' '}
-              <SpecialLink variant="green" href="/kitty">
-                given my cat {42}+ treats
-              </SpecialLink>
+              {updates.map((update, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && (i === updates.length - 1 ? ', and ' : ', ')}
+                  {update}
+                </React.Fragment>
+              ))}
               .
             </p>
           </div>
@@ -106,21 +122,18 @@ export default function Home({
 }
 
 export async function getStaticProps() {
-  const [recentPlaybackTime, goodreadsStats, claudeStats] = await Promise.all([
+  const [spotify, goodreadsStats, claudeStats] = await Promise.all([
     getSpotifyPlayHistory(),
     getGoodreadsStats(),
     getClaudeStats(),
   ]);
 
-  const catPetCount = 324;
-
   return {
     props: {
       claudePrompts: claudeStats.promptCount,
-      booksLastYear: goodreadsStats.booksLastYear,
+      toReadCount: goodreadsStats.toReadCount,
       goodreadsUrl: goodreadsStats.profileUrl,
-      playbackTime: recentPlaybackTime,
-      catPetCount,
+      spotify,
     },
     revalidate: 3600,
   };
