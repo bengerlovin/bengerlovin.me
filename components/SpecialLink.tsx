@@ -1,40 +1,46 @@
+import Link from 'next/link';
+
 type SpecialLinkProps = {
     children: React.ReactNode;
-    variant?: 'blue' | 'yellow' | 'green' | 'purple' | 'rose'
+    variant?: 'blue' | 'yellow' | 'green' | 'purple' | 'rose';
     href?: string;
-    target?: 'blank' | 'default';
-}
+    target?: '_blank' | '_self';
+};
 
+const VARIANT_CLASSES: Record<NonNullable<SpecialLinkProps['variant']>, string> = {
+    blue: 'decoration-blue-500 hover:bg-blue-100 hover:text-blue-800',
+    yellow: 'decoration-yellow-500 hover:bg-yellow-100 hover:text-yellow-800',
+    green: 'decoration-green-500 hover:bg-green-100 hover:text-green-800',
+    purple: 'decoration-violet-500 hover:bg-violet-100 hover:text-violet-800',
+    rose: 'decoration-rose-500 hover:bg-rose-100 hover:text-rose-800',
+};
 
-const SpecialLink = ({ children, variant, href, target }: SpecialLinkProps) => {
+const SpecialLink = ({ children, variant = 'blue', href, target }: SpecialLinkProps) => {
+    const destination = href ?? '#';
+    const isInternal = destination.startsWith('/');
+    const targetValue = target ?? (isInternal ? '_self' : '_blank');
+    const classes = `transition-all ease-in-out underline duration-[205ms] rounded-sm decoration-2 ${VARIANT_CLASSES[variant]}`;
 
-
-    let classes = null;
-    let destination = href ?? '#'
-    let targetValue = target ?? '_blank'
-
-
-
-    if (variant === 'blue') {
-        classes = 'decoration-blue-500 hover:bg-blue-100 hover:text-blue-800'
-    } else if (variant === 'yellow') {
-        classes = 'decoration-yellow-500 hover:bg-yellow-100 hover:text-yellow-800'
-    } else if (variant === 'green') {
-        classes = 'decoration-green-500 hover:bg-green-100 hover:text-green-800'
-    } else if (variant === 'purple') {
-        classes = 'decoration-violet-500 hover:bg-violet-100 hover:text-violet-800'
-    } else if (variant === 'rose') {
-        classes = 'decoration-rose-500 hover:bg-rose-100 hover:text-rose-800'
-    }
-    else {
-        // default to blue variant styling
-        classes = 'decoration-blue-500 hover:bg-blue-100 hover:text-blue-800'
+    if (isInternal) {
+        return (
+            <Link legacyBehavior href={destination} passHref>
+                <a target={targetValue} className={classes}>
+                    {children}
+                </a>
+            </Link>
+        );
     }
 
     return (
-        <a href={destination} target={targetValue} className={`transition-all ease-in-out underline duration-[205ms] rounded-sm decoration-2 ${classes}`}>{children}
+        <a
+            href={destination}
+            target={targetValue}
+            rel={targetValue === '_blank' ? 'noopener noreferrer' : undefined}
+            className={classes}
+        >
+            {children}
         </a>
-    )
-}
+    );
+};
 
-export default SpecialLink
+export default SpecialLink;

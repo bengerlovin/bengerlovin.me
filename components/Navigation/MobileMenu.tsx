@@ -47,33 +47,6 @@ const MobileMenu = () => {
                             </Link>
                         </MobileMenuItem>
 
-                        {/* Projects - HHT */}
-                        <MobileMenuItem>
-                            <Link legacyBehavior href={'/projects/hht'}>
-                                <div className='flex items-center gap-x-3'>
-                                    <a className=' tracking-[-0.015em] text-gray-700 group-hover:text-blue-800 transition-colors duration-150 ease-in-out text-[17px]'>Happy Healthy Techie</a>
-                                    <span className='text-blue-800/70 rounded-md px-2 py-1 bg-blue-200/20 text-[11px] tracking-[-0.015em] font-semibold'>PROJECT</span>
-                                </div>
-                            </Link>
-                        </MobileMenuItem>
-
-                        {/* Projects - Speed Scanr */}
-                        <MobileMenuItem>
-                            <Link legacyBehavior href={'/projects/speedscanr'}>
-                                <div className='flex items-center gap-x-3'>
-                                    <a className=' tracking-[-0.015em] text-gray-700 group-hover:text-blue-800 transition-colors duration-150 ease-in-out text-[17px]'>Speed Scanr</a>
-                                    <span className='text-blue-800/70 rounded-md px-2 py-1 bg-blue-200/20 text-[11px] tracking-[-0.015em] font-semibold'>PROJECT</span>
-                                </div>
-                            </Link>
-                        </MobileMenuItem>
-
-                        {/*  Uses */}
-                        <MobileMenuItem>
-                            <Link legacyBehavior href={'/uses'}>
-                                <a className=' tracking-[-0.015em] text-gray-700 group-hover:text-blue-800 transition-colors duration-150 ease-in-out text-[17px]'>What I Code With</a>
-                            </Link>
-                        </MobileMenuItem>
-
                         {/* Contact */}
                         <MobileMenuItem>
                             <Link legacyBehavior href={'/contact'}>
@@ -85,7 +58,7 @@ const MobileMenu = () => {
                         <div className='flex items-center justify-between mt-5 '>
                             <SocialIcons />
                             <div className='flex items-center gap-x-1.5 group border-[1px] rounded-md border-blue-700 py-1.5 px-3'>
-                                <a href='https://bengerlovin.me/download/cv' target={'_blank'} download className='text-sm tracking-tight text-blue-700 transition-colors duration-150 ease-in-out group-hover:text-blue-800'>Download CV</a>
+                                <a href='/download/cv' target={'_blank'} download className='text-sm tracking-tight text-blue-700 transition-colors duration-150 ease-in-out group-hover:text-blue-800'>Download CV</a>
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-[18px] w-[18px] group-hover:text-blue-800 text-blue-700 transition-colors duration-150 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
                                 </svg>

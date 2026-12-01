@@ -3,9 +3,6 @@ import Text from "./Text"
 import TimelineItem from "./TimelineItem"
 import merckOffices from '../public/images/merck-kennilworth.jpeg'
 import montreal from '../public/images/downtown-montreal.jpg'
-import hht from '../public/images/hht-screenshot.png'
-import JobSearchStatus from "./JobSearchStatus"
-import Link from "next/link"
 
 const AboutTimeline = ({ }) => {
     return (
@@ -64,36 +61,14 @@ const AboutTimeline = ({ }) => {
                     </TimelineItem>
                 </li>
                 <li className="timeline-list-item">
-                    <TimelineItem title="Moving Forward With Tech And Sharing What I Know" date="May 2021">
-                        <Text classes="mb-2">Once I got the hang of my tech job, I didn't look back. I knew I liked software development more than I did chemistry, and I was thankful I took the leap to try something new.</Text>
-
-                        <Text classes="mb-3">Still, going from a hard-science degree to a tech job without any internhip experience was stressful, to say the least. I wanted to share what I discovered from the journey so that other people in a similar situation could know what to expect. </Text>
-
-
-                        <Text classes="mb-2">
-                            And so, my <a target="_blank" href="https://happyhealthytechie.com" className="text-blue-800 underline transition-colors duration-200 ease-in-out hover:text-blue-400">developer blog</a> was born.
-                        </Text>
-
-                        <a target="_blank" href="https://happyhealthytechie.com" className="flex flex-col w-full py-2 mt-4 mb-5 transition-colors duration-200 ease-in-out border-[2.5px] border-white rounded-md shadow-soft-small md:p-2 hover:border-blue-500 cursor-pointer">
-                            <Image className="rounded-lg" height={1000} width={1500} layout='responsive' placeholder='blur' src={hht} alt="montreal downtown"></Image>
-
-                        </a>
-
-
-                        <Text classes="mb-2">
-                            The name, Happy Healthy Techie, comes from the fact that I also wanted to write about health and fitness (something I will drone on about to no end unless someone stops me).
-                        </Text>
-
-                        <Text classes="mb-5">
-                            Eventually, I decided to go full-blast on tech-related articles to share what it was like landing my first tech job and what I do now as a developer.
-                        </Text>
-
+                    <TimelineItem title="Joining Google (Chrome Enterprise Premium)" date="June 2022">
+                        <Text classes="mb-2">I joined Google Montréal as a full-stack developer working on Chrome Enterprise Premium, Google's cybersecurity offering for business through Chrome. It was an incredible and humbling experience working on such large-scale, high impact products that customers depended on for the safety of their core operations.</Text>
 
                     </TimelineItem>
                 </li>
                 <li className="timeline-list-item">
-                    <TimelineItem title="What I'm Up To Now" date="June 2022">
-                        <Text classes="mb-2">I've started a new job at Google Montréal working on WebProtect, a security service offered within the Chrome Enterprise product family. To any developers (or soon-to-be developers) based in Montréal, feel free to reach out! I'm always open to chat :)</Text>
+                    <TimelineItem title="What I'm Up To Now (Google Flights)" date="February 2026">
+                        <Text classes="mb-2">Since early 2026, I've moved over to Google Flights as a backend developer, building the systems that help power flight search and travel planning. To any developers (or soon-to-be developers) based in Montréal, feel free to reach out! I'm always open to chat :)</Text>
 
                     </TimelineItem>
                 </li>

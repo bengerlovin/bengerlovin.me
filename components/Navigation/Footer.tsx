@@ -20,11 +20,8 @@ export default function Footer() {
             <Link legacyBehavior href={'/uses'}>
               <a className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter hover:text-blue-800'>Uses</a>
             </Link>
-            <Link legacyBehavior href={'/'} passHref>
-              < a target={'_blank'} className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter hover:text-blue-800'>My Dev Blog</a>
-            </Link>
 
-            <a href='https://bengerlovin.me/download/cv' target={'_blank'} download className='flex items-center gap-x-1.5 group'>
+            <a href='/download/cv' target={'_blank'} download className='flex items-center gap-x-1.5 group'>
               <span className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter group-hover:text-blue-800'>Download CV</span>
 
               {/* download icon */}
@@ -42,7 +39,7 @@ export default function Footer() {
               </div> */}
             </div>
             <div className='col-span-3 mt-8 md:col-span-4'>
-              <span className='font-inter tracking-tight text-gray-600 text-[13px] flex items-center justify-start'>Copyright &copy; 2024 Ben Gerlovin - All Rights Reserved </span>
+              <span className='font-inter tracking-tight text-gray-600 text-[13px] flex items-center justify-start'>Copyright &copy; {new Date().getFullYear()} Ben Gerlovin - All Rights Reserved </span>
             </div>
           </div>
         </div>

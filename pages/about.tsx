@@ -17,7 +17,7 @@ const About = () => {
                     About Me
                 </PageSubHeading>
 
-                <Text classes='mb-2'>I've had a winding path to get to my current job as a full-stack developer, especially since I come from a background in organic chemistry. </Text>
+                <Text classes='mb-2'>I've had a winding path to get to my current job as a backend developer, especially since I come from a background in organic chemistry. </Text>
 
                 <Text classes='mb-10'>
                     I've made this little timeline to summarize my journey, starting with my first CS elective course in college.
