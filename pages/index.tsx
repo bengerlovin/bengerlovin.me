@@ -90,10 +90,11 @@ export default function Home({ claudePrompts, toReadCount, goodreadsUrl, spotify
               </div>
             </div>
             <PageHeading>
-              Hey, I'm Ben. I'm a backend developer currently working on Google Flights at{' '}
+              Hey, I'm Ben. I'm a backend developer currently working on{' '}
               <SpecialLink href="https://careers.google.com/locations/montreal/" variant="blue">
-                Google.
+                Google Flights
               </SpecialLink>
+              .
             </PageHeading>
           </div>
         </PageSection>
