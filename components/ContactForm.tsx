@@ -1,26 +1,41 @@
 import { ContactFormSchema } from "lib/validation"
-import { Formik, useFormik } from "formik";
+import { useFormik } from "formik";
 import * as Yup from 'yup'
 import toast from 'react-hot-toast';
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const initialValues = {
     name: '',
     email: '',
     message: '',
+    // Honeypot: hidden from people, but bots fill in every field.
+    website: '',
 }
+
+type ContactPayload = typeof initialValues & { elapsedMs: number };
 
 const ContactForm = ({ }) => {
 
     const [isFormSubmitting, setIsFormSubmitting] = useState(false)
+    const startedAt = useRef(Date.now())
     const formik = useFormik({
         initialValues: initialValues,
         validationSchema: Yup.object(ContactFormSchema),
         onSubmit: async (values) => {
             setIsFormSubmitting(true)
-            await sendEmail(values);
-            setIsFormSubmitting(false);
-            formik.resetForm()
+            try {
+                const sent = await sendMessage({ ...values, elapsedMs: Date.now() - startedAt.current });
+                if (sent) {
+                    toast.success("Message successfully sent!")
+                    formik.resetForm()
+                    startedAt.current = Date.now()
+                } else {
+                    // Keep what they typed so they can retry
+                    toast.error("Couldn't send your message. Please try again, or email me directly.")
+                }
+            } finally {
+                setIsFormSubmitting(false)
+            }
         },
     });
 
@@ -70,6 +85,7 @@ const ContactForm = ({ }) => {
                 <label className="block mb-6" htmlFor="message">
                     <span className="text-sm tracking-tight text-gray-600 md:text-md ">Message</span>
                     <textarea
+                        required
                         onChange={formik.handleChange}
                         value={formik.values.message}
                         name="message"
@@ -80,6 +96,20 @@ const ContactForm = ({ }) => {
                         <div className="mt-2 text-sm text-red-500 ">{formik.errors.message}</div>
                     ) : null}
                 </label>
+
+                {/* Honeypot: off-screen, skipped by keyboard and screen readers */}
+                <div aria-hidden="true" className="absolute overflow-hidden -left-[9999px] w-px h-px">
+                    <label htmlFor="website">Website</label>
+                    <input
+                        type="text"
+                        id="website"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        onChange={formik.handleChange}
+                        value={formik.values.website}
+                    />
+                </div>
 
                 <button disabled={isFormSubmitting} className="text-sm md:text-base flex items-center justify-center gap-1 py-2.5 px-4 border-[1px] rounded-md border-blue-900 bg-blue-700  focus:outline-blue-400 focus:outline-2"
                     type="submit">
@@ -94,20 +124,17 @@ const ContactForm = ({ }) => {
     )
 }
 
-async function sendEmail({ name, email, message }) {
-
-    let urlParams = new URLSearchParams({ name: `${name}`, email: `${email}`, message: `${message}` });
-    const sendEmailResult = await fetch(`/api/mail?${urlParams}`)
-
-    let res = await sendEmailResult.json();
-    if (res.error) {
-        toast.error('Could not process submission.');
-        return;
-    } // return a toast message saying sending was unsuccessful
-
-    toast.success("Message successfully sent!")
-    return;
-
+async function sendMessage(payload: ContactPayload): Promise<boolean> {
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+        });
+        return response.ok;
+    } catch {
+        return false;
+    }
 }
 
 export default ContactForm
