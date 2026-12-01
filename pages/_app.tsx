@@ -2,6 +2,8 @@ import '../styles/global.css';
 import { SWRConfig } from 'swr'
 import fetcher from 'lib/fetcher'
 import { Toaster } from 'react-hot-toast'
+// Use '@vercel/analytics/next' once on Next >= 13.3 (it needs next/navigation's useParams)
+import { Analytics } from '@vercel/analytics/react'
 
 function MyApp({ Component, pageProps }) {
   return (
@@ -32,6 +34,7 @@ function MyApp({ Component, pageProps }) {
           }}
         />
         <Component {...pageProps} />
+        <Analytics />
       </SWRConfig>
     </>
   );
