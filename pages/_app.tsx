@@ -2,10 +2,14 @@ import '../styles/global.css';
 import { SWRConfig } from 'swr'
 import fetcher from 'lib/fetcher'
 import { Toaster } from 'react-hot-toast'
-// Use '@vercel/analytics/next' once on Next >= 13.3 (it needs next/navigation's useParams)
+import { useRouter } from 'next/router'
+// Switch both to their '/next' entry points once on Next >= 13.3 (they need next/navigation's useParams)
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 function MyApp({ Component, pageProps }) {
+  const router = useRouter();
+
   return (
     <>
       <SWRConfig value={{ fetcher: fetcher }}>
@@ -35,6 +39,7 @@ function MyApp({ Component, pageProps }) {
         />
         <Component {...pageProps} />
         <Analytics />
+        <SpeedInsights route={router.pathname} />
       </SWRConfig>
     </>
   );
