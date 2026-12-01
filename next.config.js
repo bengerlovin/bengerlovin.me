@@ -19,6 +19,10 @@ module.exports = withBundleAnalyzer({
         destination: '/resume/ben-gerlovin-cv-2022.pdf',
         permanent: false,
       },
+      // Pages removed in the site cleanup; send old links home
+      { source: '/uses', destination: '/', permanent: true },
+      { source: '/projects/:path*', destination: '/', permanent: true },
+      { source: '/blog/:path*', destination: '/', permanent: true },
     ];
   },
 });

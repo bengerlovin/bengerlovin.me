@@ -17,9 +17,6 @@ export default function Footer() {
               <a className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter hover:text-blue-800'>About</a>
             </Link>
             <a href={`mailto:ben.gerlovin@gmail.com`} className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter hover:text-blue-800'>Contact Me</a>
-            <Link legacyBehavior href={'/uses'}>
-              <a className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter hover:text-blue-800'>Uses</a>
-            </Link>
 
             <a href='/download/cv' target={'_blank'} download className='flex items-center gap-x-1.5 group'>
               <span className='text-base tracking-tight text-gray-600 transition-colors duration-150 ease-in-out font-inter group-hover:text-blue-800'>Download CV</span>
