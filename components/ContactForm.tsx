@@ -1,4 +1,4 @@
-import { ContactFormSchema } from "lib/validation"
+import { ContactFormSchema } from "@/lib/validation"
 import { useFormik } from "formik";
 import * as Yup from 'yup'
 import toast from 'react-hot-toast';

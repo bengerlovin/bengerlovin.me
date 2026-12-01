@@ -1,6 +1,6 @@
 import '../styles/global.css';
 import { SWRConfig } from 'swr'
-import fetcher from 'lib/fetcher'
+import fetcher from '@/lib/fetcher'
 import { Toaster } from 'react-hot-toast'
 import { useRouter } from 'next/router'
 // Switch both to their '/next' entry points once on Next >= 13.3 (they need next/navigation's useParams)
