@@ -12,7 +12,7 @@ module.exports = {
     extend: {
       letterSpacing: {
         'tightest': '-0.056em',
-        'heading': '-0.045em',
+        'heading': '-0.03em', // was -0.045em; titles read slightly cramped
         'tightHeading': '-0.065em'
       },
       boxShadow: {
